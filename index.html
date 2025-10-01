@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry nan Magu 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ff0066;
+      text-shadow: 2px 2px 8px #fff, 0 0 25px #ff66b2, 0 0 50px #ff99cc;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .emoji-board {
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .emoji-board span {
+      display: inline-block;
+      padding: 12px 18px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Floating elements */
+    .petal, .heart {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: fall 8s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Popup surprise card */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      font-size: 1.2rem;
+      max-width: 320px;
+      text-align: center;
+      animation: popupShow 0.6s forwards;
+    }
+
+    @keyframes popupShow {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .popup button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 12px;
+      background: #ff3399;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .popup button:hover {
+      background: #ff66b2;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>🙇‍♂️</span>
+    Sorry nan Magu 💕
+    <span>🙇‍♀️</span>
+  </h1>
+
+  <div class="emoji-board">
+    <span>🫶 “Please Forgive Me” 🫶</span>
+    <span>🥰 “I Love You” 🥰</span>
+  </div>
+
+  <div class="popup" id="popup">
+    <p>My love ❤️, I know you are angry 🥺...  
+    But you are the most beautiful girl, even when angry 😅🥰.  
+    You shine brighter when you smile 😊💖…  
+    You deserve the happiest world 🌍✨,  
+    and I promise I’ll give you that always 🫡💝…  
+    I LOVE YOU SO SO MUCH ❤️❤️❤️ <br>
+    There is something waiting for you in your whatsapp chat!!!
+</p>
+    <button onclick="document.getElementById('popup').style.display='none'">Close 💌</button>
+  </div>
+
+  <script>
+    // Create floating petals & hearts
+    const symbols = ["🌸", "💖", "💞", "🌺", "💕"];
+    for (let i = 0; i < 40; i++) {
+      let elem = document.createElement('div');
+      elem.classList.add(Math.random() > 0.5 ? 'petal' : 'heart');
+      elem.style.left = Math.random() * 100 + 'vw';
+      elem.style.animationDuration = (5 + Math.random() * 5) + 's';
+      elem.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      document.body.appendChild(elem);
+    }
+
+    // Show popup after 6 seconds
+    setTimeout(() => {
+      document.getElementById('popup').style.display = 'block';
+    }, 6000);
+  </script>
+</body>
+</html>
